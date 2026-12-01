@@ -1,0 +1,45 @@
+{
+  "name": "sealpay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sealpay: sealed, post-quantum-encrypted payments for QoreChain-addressed recipients. Amounts and claim secrets travel in ML-KEM-1024 envelopes signed with ML-DSA-87 and are decrypted client-side.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx scripts/demo.ts",
+    "sender": "tsx sender/main.ts",
+    "recipient": "tsx recipient/main.ts",
+    "web": "vite --config apps/web/vite.config.ts",
+    "web:build": "vite build --config apps/web/vite.config.ts",
+    "web:preview": "vite preview --config apps/web/vite.config.ts"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "0.39.0",
+    "@noble/hashes": "2.4.0",
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/qoreseal": "0.1.0",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "@scure/bip39": "2.4.0",
+    "cosmjs-types": "0.11.0",
+    "qore-pq-kit": "github:Adityaakr/qore-pq-kit#v0.4.0",
+    "viem": "2.57.20"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "@types/node": "22.18.0",
+    "fast-check": "4.10.2",
+    "forge-std": "github:foundry-rs/forge-std#v1.11.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  },
+  "packageManager": "pnpm@10.30.2"
+}

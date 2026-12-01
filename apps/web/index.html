@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sealpay — payments sealed until opened</title>
+    <meta name="description" content="Sealpay encrypts payment instructions with ML-KEM-1024 to recipient keys registered on QoreChain, signs them with ML-DSA-87, and escrows the funds under the hash of a claim secret revealed only when the recipient opens the envelope." />
+    <meta name="theme-color" content="#0d1b2a" />
+    <link rel="icon" href="/brand/sealpay/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Sealpay needs JavaScript: encryption and verification happen in your browser.</noscript>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
