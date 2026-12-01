@@ -15,6 +15,39 @@ import { CHAIN_ID, EVM_CHAIN_ID, FUSD, FUSD_DECIMALS } from "../config.ts";
 import { buildNote } from "../../../../common/note.ts";
 import { newSalt, sealNote, signNote } from "../../../../sender/note.ts";
 import { create, load, type Rehearsal } from "../identity.ts";
+import * as wallet from "../wallet/store.ts";
+
+/** The payer's readiness on chain: key registered, EVM window live, fUSD held. */
+function onChainStatus(): HTMLElement[] {
+  const o = wallet.state.owner;
+  if (!o) return [h("p.muted", "Reading the payer's on-chain status…")];
+  return [
+    h(
+      "div.row-status",
+      h(
+        "span.status-pill",
+        o.keyRegistered
+          ? o.keyIsOurs
+            ? "ML-DSA-87 key on chain"
+            : "another key registered"
+          : "key not registered",
+      ),
+      h(
+        "span.status-pill",
+        o.evmWindowOpen ? "EVM window live" : "no EVM window",
+      ),
+      h(
+        "span.status-pill",
+        `${(Number(o.fusdBank + o.fusdErc20) / 1_000_000).toFixed(2)} fUSD`,
+      ),
+      h(
+        "button.btn.btn-small.btn-ghost",
+        { onclick: () => wallet.openPanel() },
+        "Open the wallet",
+      ),
+    ),
+  ];
+}
 
 const DEPOSIT_ABI = [
   {
@@ -59,23 +92,40 @@ export function createPage(): HTMLElement {
           h("h2", "Start a rehearsal"),
           h(
             "p",
-            "Make a throwaway payer and recipient in this browser. Nothing is registered, no funds move, and the recovery phrase never leaves this device.",
+            "Make a throwaway payer and recipient in this browser, from one recovery phrase the wallet keeps on this device. Nothing is registered until you choose to, no funds move by themselves.",
           ),
           h(
-            "button.btn.btn-primary",
-            {
-              onclick: async () => {
-                id = await create();
-                await render();
+            "div.row-actions",
+            h(
+              "button.btn.btn-primary",
+              {
+                onclick: async () => {
+                  id = await create();
+                  await render();
+                },
               },
-            },
-            "Create rehearsal identity",
+              "Create guest account",
+            ),
+            h(
+              "button.btn.btn-ghost",
+              { onclick: () => wallet.openPanel() },
+              "Open the wallet",
+            ),
           ),
         ),
       );
       return;
     }
-    status.textContent = "Rehearsal identity ready in this browser.";
+    status.textContent = "Guest identity ready in this browser.";
+    const chainBox = h("div.result-stack");
+    const stop = wallet.subscribe(() => {
+      if (!root.isConnected) {
+        stop();
+        return;
+      }
+      chainBox.replaceChildren(...onChainStatus());
+    });
+    chainBox.append(...onChainStatus());
     const amount = h("input", {
       type: "text",
       value: "12.5",
@@ -260,6 +310,7 @@ export function createPage(): HTMLElement {
     }
 
     result.append(
+      chainBox,
       h(
         "div.card.pad",
         h("h2", "Seal a payment"),

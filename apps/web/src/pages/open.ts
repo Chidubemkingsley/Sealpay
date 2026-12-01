@@ -28,6 +28,7 @@ import { buildNote } from "../../../../common/note.ts";
 import { newSalt, noteFields } from "../../../../sender/note.ts";
 import { signInstruction, sealInstruction } from "qore-pq-kit/messaging";
 import { create, load, type Rehearsal } from "../identity.ts";
+import * as wallet from "../wallet/store.ts";
 
 const CLAIM_ABI = [
   {
@@ -244,16 +245,28 @@ export function openPage(): HTMLElement {
       report.replaceChildren(
         h(
           "div.card.pad",
-          h("h2", "Make a rehearsal identity first"),
+          h("h2", "Make a guest identity first"),
           h(
-            "button.btn.btn-primary",
-            {
-              onclick: async () => {
-                rehearsal = await create();
-                await render();
+            "p.muted",
+            "The recipient that opens sealed notes is account 1 of the guest account the wallet keeps; make one (or import a recovery phrase) first.",
+          ),
+          h(
+            "div.row-actions",
+            h(
+              "button.btn.btn-primary",
+              {
+                onclick: async () => {
+                  rehearsal = await create();
+                  await render();
+                },
               },
-            },
-            "Create identity",
+              "Create guest account",
+            ),
+            h(
+              "button.btn.btn-ghost",
+              { onclick: () => wallet.openPanel() },
+              "Open the wallet",
+            ),
           ),
         ),
       );
