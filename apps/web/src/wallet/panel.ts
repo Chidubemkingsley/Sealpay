@@ -317,15 +317,25 @@ function qorexSection(): HTMLElement {
       ),
       h(
         "p.small.muted",
-        "QoreX funds your guest account with one transfer you approve in QoreX.",
+        "QoreX funds your guest account with one transfer you approve in QoreX. It cannot send contract calls for pages yet, so the guest account does those.",
       ),
     );
   }
+  const installed = qorex.available();
   const b = h(
     "button.btn",
-    { type: "button", disabled: true },
+    { type: "button", disabled: installed ? undefined : true },
     "Connect QoreX",
   );
+  b.addEventListener("click", async () => {
+    try {
+      state.qorex = await qorex.connect();
+      emit();
+    } catch (e) {
+      state.error = e instanceof Error ? e.message.split("\n")[0] : String(e);
+      emit();
+    }
+  });
   return section(
     "QoreX",
     h(
@@ -333,7 +343,21 @@ function qorexSection(): HTMLElement {
       "QoreChain's own wallet. Connect it to fund your guest account straight from QoreX.",
     ),
     b,
-    h("p.small.not-found", `${qorex.MISSING_MESSAGE}.`),
+    installed
+      ? null
+      : h(
+          "p.small.not-found",
+          "Not found in this browser. ",
+          h(
+            "a",
+            {
+              href: "https://docs.qorechain.io/qorex/browser-extension",
+              target: "_blank",
+              rel: "noopener",
+            },
+            "Get QoreX",
+          ),
+        ),
   );
 }
 
