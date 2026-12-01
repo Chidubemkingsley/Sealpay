@@ -22,7 +22,7 @@ pnpm install
 pnpm test           # 11 offline tests, no key, no network
 pnpm typecheck
 pnpm demo           # a full note, then six refusals, with throwaway keys
-pnpm web            # http://localhost:5173
+pnpm dev            # http://localhost:5173  (also: npm run dev)
 ```
 
 The site has three pages:
@@ -101,7 +101,7 @@ pnpm test                  # 11 tests passed
 pnpm typecheck             # clean
 pnpm demo                  # seven scenes as expected
 cd contracts && forge test # 10 tests passed
-pnpm web:build             # production bundle builds
+pnpm web:build             # production bundle builds  (also: npm run build)
 ```
 
 No test needs a key, funds or a network. The live chain paths (key registration and the KEM registry lookup) are documented in [`docs/runbook.md`](docs/runbook.md) but have **not** been exercised against the testnet by this build.

@@ -9,14 +9,18 @@
     "node": ">=22"
   },
   "scripts": {
+    "dev": "vite --config apps/web/vite.config.mts",
+    "start": "vite --config apps/web/vite.config.mts",
+    "build": "vite build --config apps/web/vite.config.mts",
+    "preview": "vite preview --config apps/web/vite.config.mts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "demo": "tsx scripts/demo.ts",
     "sender": "tsx sender/main.ts",
     "recipient": "tsx recipient/main.ts",
-    "web": "vite --config apps/web/vite.config.ts",
-    "web:build": "vite build --config apps/web/vite.config.ts",
-    "web:preview": "vite preview --config apps/web/vite.config.ts"
+    "web": "vite --config apps/web/vite.config.mts",
+    "web:build": "vite build --config apps/web/vite.config.mts",
+    "web:preview": "vite preview --config apps/web/vite.config.mts"
   },
   "dependencies": {
     "@cosmjs/stargate": "0.39.0",
