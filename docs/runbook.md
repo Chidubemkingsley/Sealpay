@@ -31,8 +31,8 @@ precompile used by `recipient/keysource.ts`.
 ## 3. Deploy SealpayEscrow
 
 ```sh
-# From the repo root — exports the EVM private key of the funded sender account
-export DEPLOYER_PRIVATE_KEY=0x<your_funded_private_key>
+# From the repo root — fill in .env first, then:
+source .env
 
 cd contracts
 forge script script/Deploy.s.sol \

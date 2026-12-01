@@ -9,6 +9,7 @@ import {SealpayEscrow} from "../src/SealpayEscrow.sol";
  *
  * Usage:
  *   cd contracts
+ *   source ../.env          # loads DEPLOYER_PRIVATE_KEY
  *   forge script script/Deploy.s.sol \
  *     --rpc-url diana \
  *     --private-key $DEPLOYER_PRIVATE_KEY \
