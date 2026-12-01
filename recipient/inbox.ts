@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Recipient side of the payment channel: open a sealed note and only act on
  * it when every check passes. Every failure is closed and gets a stable code.
  *

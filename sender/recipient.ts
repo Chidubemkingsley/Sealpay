@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Whom the payer seals a note to.
  *
  * On chain: the recipient's ML-KEM-1024 key as registered, and its X25519 key

@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Where the agent gets the owner's ML-DSA-87 key: from the chain.
  *
  * `ChainPqKeySource` asks the `pqcKeyStatus` precompile through `eth_call`,

@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Where keys and state live: outside the repository, under
  * `~/.qore-sealpay/` (or `QORE_SEALPAY_HOME`). The sender and the recipient
  * are different people and different machines, so their folders never mix.

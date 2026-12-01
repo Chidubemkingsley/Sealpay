@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * The recipient's own keys: QoreSeal keys (to open payment envelopes) and an
  * ML-DSA-87 receipt key (to sign the log of what it opened). The recipient
  * makes them itself; a payer only ever sees their public halves.

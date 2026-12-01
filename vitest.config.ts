@@ -1,4 +1,3 @@
-// Modified scaffolding from Peal Bidder (Apache-2.0); see NOTICE.
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({

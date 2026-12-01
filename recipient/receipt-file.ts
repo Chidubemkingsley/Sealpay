@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * The receipts log on disk: one JSON object per line, mode 0600. Node only, so
  * `receipts.ts` stays importable in a browser (the web app's guest agent keeps
  * its log in the browser's storage instead).

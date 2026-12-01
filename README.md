@@ -116,9 +116,9 @@ No test needs a key, funds or a network. The live chain paths (key registration 
 
 ## Credits
 
-Some generic scaffolding in this repository is derived from an earlier Apache-2.0 project of the same author; the derivation and the significant changes made are recorded in [`NOTICE`](NOTICE) as the licence requires. The payment domain, the escrow contract, the web app, the tests and the docs were written for Sealpay. See [`AI_USAGE.md`](AI_USAGE.md) for how the work was done.
 
-Kits used: [@qorechain/qoresign](https://www.npmjs.com/package/@qorechain/qoresign) 0.2.0 (hybrid signatures), [@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) 0.1.0 (ML-KEM-1024 envelopes), [@qorechain/pqc](https://www.npmjs.com/package/@qorechain/pqc) 0.2.3 (ML-DSA-87 receipts), [@qorechain/sdk](https://www.npmjs.com/package/@qorechain/sdk) 0.14.0 (unified accounts), [qore-pq-kit](https://github.com/Adityaakr/qore-pq-kit) `v0.4.0` (`messaging`), [viem](https://viem.sh), [Vite](https://vite.dev), [Vitest](https://vitest.dev), [fast-check](https://fast-check.dev), [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/) and [Foundry](https://getfoundry.sh).
+
+[@qorechain/qoresign](https://www.npmjs.com/package/@qorechain/qoresign) 0.2.0 (hybrid signatures), [@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) 0.1.0 (ML-KEM-1024 envelopes), [@qorechain/pqc](https://www.npmjs.com/package/@qorechain/pqc) 0.2.3 (ML-DSA-87 receipts), [@qorechain/sdk](https://www.npmjs.com/package/@qorechain/sdk) 0.14.0 (unified accounts), [qore-pq-kit](https://github.com/Adityaakr/qore-pq-kit) `v0.4.0` (`messaging`), [viem](https://viem.sh), [Vite](https://vite.dev), [Vitest](https://vitest.dev), [fast-check](https://fast-check.dev), [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/) and [Foundry](https://getfoundry.sh).
 
 ## Licence
 

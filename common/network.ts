@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * The one network Sealpay runs on: QoreChain testnet `qorechain-diana`.
  * Endpoints can be overridden; the chain ids cannot, because every signature
  * and every QoreSeal envelope binds them.

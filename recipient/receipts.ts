@@ -1,6 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- *
  * The receipts log: one signed, hash-chained line per decision. Each line is
  * signed with the recipient's ML-DSA-87 receipt key, a standalone key not
  * registered on any account, so it gives no power on chain. `prev` chains each

@@ -1,5 +1,4 @@
 {
-  // Modified scaffolding from Peal Bidder (Apache-2.0); see NOTICE.
   "compilerOptions": {
     "strict": true,
     "target": "ES2022",

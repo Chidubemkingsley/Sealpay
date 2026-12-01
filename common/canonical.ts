@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Canonical JSON for signed documents.
  *
  * One value has exactly one encoding, so a signature over the bytes is a

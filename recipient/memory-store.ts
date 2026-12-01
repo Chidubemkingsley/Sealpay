@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Replay memory, in memory. Browser-safe: no Node imports, so the web app can
  * use exactly the same replay rule as the CLI.
  */

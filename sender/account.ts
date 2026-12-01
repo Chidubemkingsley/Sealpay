@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * The payer's account: a QoreChain unified account, so one mnemonic gives both
  * the classical secp256k1 key and the ML-DSA-87 key that signs payment notes.
  * Mnemonics live outside the repository, in a 0600 file.

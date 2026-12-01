@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * Payer side of the payment channel: a SealedNote is the body of a qore-pq-kit
  * `messaging` instruction, signed with QoreSign (secp256k1 + ML-DSA-87) and
  * sealed to the recipient with QoreSeal (ML-KEM-1024 + X25519).

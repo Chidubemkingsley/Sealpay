@@ -1,7 +1,4 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
- */
-/**
  * The on-disk replay memory: the highest accepted nonce per payer, in a 0600
  * file. A corrupt file stops the recipient rather than resetting the nonces.
  */

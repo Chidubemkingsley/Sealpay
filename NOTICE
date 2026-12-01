@@ -2,15 +2,6 @@ Sealpay
 Copyright 2026 Sealpay contributors
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This product includes software developed for an earlier Apache-2.0 project
-("Peal Bidder", copyright its author). Some generic scaffolding (build
-configuration, the canonical-JSON substrate, and the file-handling patterns)
-was adapted from that project; the payment domain, the escrow contract, the
-web application, the tests and the documentation were written for Sealpay.
-The adaptation is a significant modification: a different application, with
-new domain logic, new contracts and new interfaces. Source files adapted from
-the earlier project say so in their headers.
-
 THIRD-PARTY COMPONENTS (versions as used in package.json)
 
   @qorechain/qoresign 0.2.0, @qorechain/qoreseal 0.1.0,
