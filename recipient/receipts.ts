@@ -1,6 +1,5 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0, github.com/Adityaakr/peal-bidder);
- * modified for sealed payments: note hashes replace mandate hashes.
+ * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
  *
  * The receipts log: one signed, hash-chained line per decision. Each line is
  * signed with the recipient's ML-DSA-87 receipt key, a standalone key not
@@ -25,7 +24,9 @@ export interface ReceiptKey {
   secretKey: Uint8Array;
 }
 
-export function generateReceiptKey(seed: Uint8Array = globalThis.crypto.getRandomValues(new Uint8Array(32))): ReceiptKey {
+export function generateReceiptKey(
+  seed: Uint8Array = globalThis.crypto.getRandomValues(new Uint8Array(32)),
+): ReceiptKey {
   const k = mldsa87.keygen(seed);
   return { publicKey: k.publicKey, secretKey: k.secretKey };
 }
@@ -91,7 +92,10 @@ export class ReceiptLog {
   ) {
     // Resume the chain from the log on disk, after checking it.
     const check = verifyReceipts(sink.read(), key.publicKey);
-    if (!check.ok) throw new Error(`the receipts log is broken at line ${check.line}: ${check.error}`);
+    if (!check.ok)
+      throw new Error(
+        `the receipts log is broken at line ${check.line}: ${check.error}`,
+      );
     this.seq = check.count;
     this.prev = check.head;
   }
@@ -106,16 +110,30 @@ export class ReceiptLog {
   private resync(): void {
     const lines = this.sink.read();
     if (lines.length === this.seq) return;
-    if (lines.length < this.seq) throw new Error("the receipts log was truncated under the agent");
+    if (lines.length < this.seq)
+      throw new Error("the receipts log was truncated under the agent");
     const last = JSON.parse(lines[lines.length - 1] as string) as Receipt;
-    if (last.body.seq !== lines.length - 1 || !mldsa87.verify(this.key.publicKey, receiptSignBytes(last.body), hexToBytes(last.sig))) {
-      throw new Error("the receipts log changed under the agent and its last line does not verify");
+    if (
+      last.body.seq !== lines.length - 1 ||
+      !mldsa87.verify(
+        this.key.publicKey,
+        receiptSignBytes(last.body),
+        hexToBytes(last.sig),
+      )
+    ) {
+      throw new Error(
+        "the receipts log changed under the agent and its last line does not verify",
+      );
     }
     this.seq = lines.length;
     this.prev = receiptHash(last.body);
   }
 
-  append(kind: ReceiptKind, documentHash: string | null, data: CanonicalValue): Receipt {
+  append(
+    kind: ReceiptKind,
+    documentHash: string | null,
+    data: CanonicalValue,
+  ): Receipt {
     this.resync();
     const body: ReceiptBody = {
       v: 1,
@@ -127,7 +145,9 @@ export class ReceiptLog {
       documentHash,
       data,
     };
-    const sig = bytesToHex(mldsa87.sign(this.key.secretKey, receiptSignBytes(body)));
+    const sig = bytesToHex(
+      mldsa87.sign(this.key.secretKey, receiptSignBytes(body)),
+    );
     const receipt: Receipt = { body, sig };
     this.sink.append(JSON.stringify(receipt));
     this.seq += 1;
@@ -146,10 +166,17 @@ export type ReceiptCheck =
  * every well-formed line then go to one `batchVerify`. The first failing line
  * is reported, whichever check it failed.
  */
-export function verifyReceipts(lines: string[], publicKey: Uint8Array): ReceiptCheck {
+export function verifyReceipts(
+  lines: string[],
+  publicKey: Uint8Array,
+): ReceiptCheck {
   let prev = GENESIS;
   const receipts: Receipt[] = [];
-  const items: { publicKey: Uint8Array; message: Uint8Array; signature: Uint8Array }[] = [];
+  const items: {
+    publicKey: Uint8Array;
+    message: Uint8Array;
+    signature: Uint8Array;
+  }[] = [];
   let broken: { line: number; error: string } | null = null;
   for (let i = 0; i < lines.length && broken === null; i++) {
     const line = i + 1;
@@ -160,16 +187,28 @@ export function verifyReceipts(lines: string[], publicKey: Uint8Array): ReceiptC
       broken = { line, error: "not JSON" };
       break;
     }
-    if (typeof r !== "object" || r === null || typeof r.sig !== "string" || typeof r.body !== "object" || r.body === null) {
+    if (
+      typeof r !== "object" ||
+      r === null ||
+      typeof r.sig !== "string" ||
+      typeof r.body !== "object" ||
+      r.body === null
+    ) {
       broken = { line, error: "not a receipt" };
       break;
     }
     if (r.body.v !== 1) broken = { line, error: "unknown version" };
-    else if (r.body.seq !== i) broken = { line, error: `sequence ${String(r.body.seq)}, expected ${i}` };
-    else if (r.body.prev !== prev) broken = { line, error: "does not chain to the previous receipt" };
+    else if (r.body.seq !== i)
+      broken = { line, error: `sequence ${String(r.body.seq)}, expected ${i}` };
+    else if (r.body.prev !== prev)
+      broken = { line, error: "does not chain to the previous receipt" };
     if (broken) break;
     try {
-      items.push({ publicKey, message: receiptSignBytes(r.body), signature: hexToBytes(r.sig) });
+      items.push({
+        publicKey,
+        message: receiptSignBytes(r.body),
+        signature: hexToBytes(r.sig),
+      });
     } catch (err) {
       broken = { line, error: `malformed: ${(err as Error).message}` };
       break;
@@ -178,7 +217,12 @@ export function verifyReceipts(lines: string[], publicKey: Uint8Array): ReceiptC
     receipts.push(r);
   }
   const firstBad = batchVerify(mldsa87, items);
-  if (firstBad >= 0) return { ok: false, line: firstBad + 1, error: "signature does not verify" };
+  if (firstBad >= 0)
+    return {
+      ok: false,
+      line: firstBad + 1,
+      error: "signature does not verify",
+    };
   if (broken) return { ok: false, ...broken };
   return { ok: true, count: lines.length, head: prev, receipts };
 }

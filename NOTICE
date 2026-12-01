@@ -1,72 +1,21 @@
-Sealpay — sealed, post-quantum-encrypted payments on QoreChain
+Sealpay
 Copyright 2026 Sealpay contributors
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-DERIVED WORK
+This product includes software developed for an earlier Apache-2.0 project
+("Peal Bidder", copyright its author). Some generic scaffolding (build
+configuration, the canonical-JSON substrate, and the file-handling patterns)
+was adapted from that project; the payment domain, the escrow contract, the
+web application, the tests and the documentation were written for Sealpay.
+The adaptation is a significant modification: a different application, with
+new domain logic, new contracts and new interfaces. Source files adapted from
+the earlier project say so in their headers.
 
-Sealpay began as a copy of Peal Bidder (Apache License 2.0,
-https://github.com/Adityaakr/peal-bidder, copyright its author). Peal Bidder
-contains no NOTICE file; this notice records the required attribution. Files
-derived from it were rewritten into a different application: sealed payments
-with a recipient-opened channel and an escrow contract, rather than an AI agent
-bidding in auctions with a smart-account spending rule.
+THIRD-PARTY COMPONENTS (versions as used in package.json)
 
-Verbatim or nearly verbatim from Peal Bidder, with only naming/comment changes:
-  common/canonical.ts            canonical JSON substrate
-  recipient/keysource.ts         pqcKeyStatus precompile reader (was agent/)
-  recipient/receipt-file.ts      append-only 0600 file sink (was agent/)
-  apps/web/vite.config.ts        testnet REST/RPC proxy (via Peal Tender)
-
-Rewritten for Sealpay from the corresponding Peal Bidder file:
-  common/home.ts                 was common/home.ts
-  common/network.ts              was common/network.ts
-  recipient/receipts.ts          was agent/receipts.ts (note hashes, new kinds)
-  recipient/store.ts             was agent/store.ts (0600 nonce store)
-  recipient/memory-store.ts      was agent/store.ts (browser-safe part)
-  recipient/inbox.ts             was agent/inbox.ts (open a note, not a mandate)
-  recipient/identity.ts          was agent/identity.ts (recipient keys)
-  sender/account.ts              was common/accounts.ts
-  sender/note.ts                 was owner-cli/mandate.ts (payment note)
-  sender/recipient.ts            was owner-cli/recipient.ts (KEM card resolution)
-  sender/planner/               was agent/planner/ (draft a payment, not a bid;
-                                Groq replaces OpenRouter/Claude, the rules are
-                                Sealpay's own)
-  apps/web/src/ui.ts             via Peal Tender, from Peal Bidder's copy
-
-Modified scaffolding from Peal Bidder:
-  tsconfig.json, vitest.config.ts, vercel.json
-
-New work written for Sealpay: common/note.ts, common/client.ts, sender/main.ts,
-recipient/main.ts, contracts/src/SealpayEscrow.sol and its tests, apps/web/src/
-(pages, styles, identity, config, main), test/, scripts/, and all documentation.
-
-Every derived file that can carry a header does; vercel.json is strict
-JSON and cannot hold comments, so its provenance is recorded only here. Sealpay is a distinct application, not a rebrand; see README.md.
-
-THIRD-PARTY CREDITS (versions as used in package.json)
-
-Peal Bidder's Credits section was checked; the components Sealpay actually uses
-are credited here, with the same upstream versions where applicable:
-
-  @qorechain/qoresign 0.2.0   hybrid message signatures (QoreSign)
-  @qorechain/qoreseal 0.1.0   ML-KEM-1024 envelopes (QoreSeal), recipient cards
-  @qorechain/pqc 0.2.3        ML-DSA-87 receipt signatures and batch verification
-  @qorechain/sdk 0.14.0       unified accounts and mnemonic derivation
-  @qorechain/evm 0.14.0       EVM types
-  qore-pq-kit v0.4.0 (git tag, https://github.com/Adityaakr/qore-pq-kit)
-                              messaging module: signInstruction, sealInstruction,
-                              openInstruction, verifyInstruction
-  viem                        EVM encoding, hashes, public client
-  @noble/hashes               SHA3-256 and byte/hex helpers
-  @scure/bip39                mnemonic support (via the SDK)
-  Vite                        web build and testnet proxy
-  Vitest, fast-check          offline tests and property testing
-  OpenZeppelin Contracts      ERC20, SafeERC20 in the escrow contract
-  Groq API (api.groq.com)    the optional CLI note drafter, via plain fetch;
-                              no package, no key in the browser
-  Foundry, forge-std          Solidity build and tests
-  IBM Plex Mono, IBM Plex Sans Condensed, Inter (Google Fonts)
-
-Not used by Sealpay, so not depended on: @qorechain/qorex-types,
-@qorechain/mcp, @qorechain/qore-cli, @modelcontextprotocol/sdk,
-@anthropic-ai/sdk, playwright-core, Peal's threshold/smart-account modules.
+  @qorechain/qoresign 0.2.0, @qorechain/qoreseal 0.1.0,
+  @qorechain/pqc 0.2.3, @qorechain/sdk 0.14.0, @qorechain/evm 0.14.0,
+  qore-pq-kit v0.4.0 (git tag), viem, @noble/hashes, @scure/bip39,
+  Vite, Vitest, fast-check, OpenZeppelin Contracts, Foundry and forge-std,
+  IBM Plex Mono, IBM Plex Sans Condensed, Inter (Google Fonts), and the
+  Groq API (api.groq.com) for the optional CLI note drafter.

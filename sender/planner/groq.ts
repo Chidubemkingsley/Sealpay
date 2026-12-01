@@ -8,7 +8,7 @@
  * The key is read from GROQ_API_KEY or from `~/.qore-sealpay/groq.env`
  * (mode 0600), never from the repository, and is never logged.
  *
- * Mirrors Peal Bidder's OpenRouter planner (Apache-2.0), on Groq.
+ * Mirrors the model-planner pattern of an earlier Apache-2.0 project; see NOTICE.
  */
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";

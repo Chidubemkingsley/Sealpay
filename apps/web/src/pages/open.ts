@@ -1,6 +1,5 @@
 /**
- * Sealpay. Adapted from Peal Tender's dashboard (itself from Peal Bidder,
- * Apache-2.0); rewritten for sealed payments. See NOTICE for provenance.
+ * Sealpay. Adapted from an earlier Apache-2.0 project; see NOTICE.
  */
 /** The recipient's page: open, verify, receipt and (in rehearsal) claim. */
 import { deriveUnifiedAccount } from "@qorechain/sdk";

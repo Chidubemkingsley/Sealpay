@@ -10,7 +10,7 @@ This repository was written by an AI coding agent under one human's direction. T
 
 ## What was reused and what was rewritten
 
-Reused from Peal Bidder (Apache-2.0, credited in the README):
+Reused from an earlier Apache-2.0 project (Peal Bidder; see NOTICE):
 
 - the canonical-JSON substrate (`common/canonical.ts`) and the hash-chained ML-DSA-87 receipts shape (`recipient/receipts.ts`);
 - the pattern of carrying a domain document in a qore-pq-kit `messaging` instruction: hybrid-signed with QoreSign, sealed with QoreSeal;

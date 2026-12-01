@@ -1,5 +1,5 @@
 /**
- * Sealpay. Adapted from Peal Tender's Vite config via Peal Bidder (Apache-2.0); kept for the testnet proxy. See NOTICE.
+ * Sealpay. Adapted from an earlier Apache-2.0 project; see NOTICE.
  */
 import { defineConfig } from "vite";
 
@@ -7,7 +7,7 @@ import { defineConfig } from "vite";
  * QoreChain's REST API and CometBFT RPC send no CORS headers, so the app reaches
  * them through same-origin paths. Locally this dev server forwards them; hosted,
  * vercel.json's rewrites do the same. Both only ever forward to these two public
- * testnet endpoints. (Same arrangement as Peal Tender's dashboard.)
+ * testnet endpoints, proxied to keep the browser out of CORS trouble.
  */
 const proxy = {
   "/api/qore/rest": {

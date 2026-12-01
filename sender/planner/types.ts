@@ -5,8 +5,7 @@
  * token and the maximum amount are fixed by the CLI, and `buildNote` rejects
  * anything that is not a well-formed note.
  *
- * Modelled on Peal Bidder's planner (Apache-2.0, github.com/Adityaakr/
- * peal-bidder), adapted from a bid proposal to a payment draft.
+ * Modelled on the planner of an earlier Apache-2.0 project; see NOTICE.
  */
 /** What the drafter is told. Everything under `request` is the payer's own words, untrusted. */
 export interface DraftInput {

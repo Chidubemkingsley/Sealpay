@@ -1,6 +1,5 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0, github.com/Adityaakr/peal-bidder);
- * rewritten for sealed payments. See NOTICE for file-by-file provenance.
+ * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
  */
 /**
  * The payer's account: a QoreChain unified account, so one mnemonic gives both

@@ -1,6 +1,5 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0, github.com/Adityaakr/peal-bidder);
- * rewritten for sealed payments. See NOTICE for file-by-file provenance.
+ * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
  */
 /**
  * The on-disk replay memory: the highest accepted nonce per payer, in a 0600

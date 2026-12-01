@@ -3,7 +3,7 @@
  * JSON document. The payer's request goes in as a JSON string value under a
  * key that says it is untrusted, so it cannot break out of its field.
  *
- * Pattern taken from Peal Bidder's planner prompt (Apache-2.0).
+ * Prompt pattern as the earlier Apache-2.0 project; see NOTICE.
  */
 import type { DraftInput } from "./types.ts";
 

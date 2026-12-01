@@ -1,6 +1,5 @@
 /**
- * Sealpay. Adapted from Peal Bidder (Apache-2.0, github.com/Adityaakr/peal-bidder);
- * rewritten for sealed payments. See NOTICE for file-by-file provenance.
+ * Sealpay. Adapted from Peal Bidder (Apache-2.0); see NOTICE.
  */
 /**
  * The recipient's own keys: QoreSeal keys (to open payment envelopes) and an

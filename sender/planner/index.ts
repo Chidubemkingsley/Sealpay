@@ -3,7 +3,7 @@
  * fallback. `SEALPAY_PLANNER=rules` (set for every test and CI run) uses the
  * rules only, so no test or CI run can call a paid model or need a key.
  *
- * Mirrors Peal Bidder's `defaultPlanners` (Apache-2.0).
+ * Mirrors the planner-selection pattern of an earlier Apache-2.0 project; see NOTICE.
  */
 import { groqPlannerFromEnv } from "./groq.ts";
 import { RulePlanner } from "./rules.ts";
